@@ -1,0 +1,42 @@
+{
+  "name": "multi-agent-army",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cost-efficient 4-agent LangGraph.js team with reflection-based self-evolution",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "demo": "tsx src/index.ts",
+    "demo:mock": "tsx src/index.ts --mock",
+    "logs": "tsx src/logs.ts",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:api\" \"npm:web\"",
+    "api": "tsx server/index.ts",
+    "web": "vite",
+    "build:web": "tsc --noEmit -p web/tsconfig.json && vite build",
+    "dashboard": "npm run build:web && tsx server/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.5",
+    "@langchain/langgraph": "1.8.1",
+    "@langchain/openai": "1.8.8",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "concurrently": "10.1.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}
